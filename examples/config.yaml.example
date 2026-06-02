@@ -1,0 +1,78 @@
+# Example configuration for Cron Manager
+#
+# Copy this file and customize it with your jobs.
+# Run: cron-manager run config.yaml
+
+jobs:
+  - name: system-health-check
+    description: Check system load and disk usage
+    schedule: "*/10 * * * *"
+    command: "df -h / && free -m && uptime"
+    notifications:
+      on_failure:
+        - type: slack
+          webhook_url: https://hooks.slack.com/services/T00/B00/example
+        - type: webhook
+          url: https://example.com/webhooks/cron-alerts
+    retry_count: 3
+    retry_delay: 30
+
+  - name: database-backup
+    description: Backup PostgreSQL database
+    schedule: "0 3 * * *"
+    command: "pg_dump -U postgres my_database > /tmp/backups/db_latest.sql"
+    timezone: "America/New_York"
+    notifications:
+      on_failure:
+        - type: email
+          to: admin@example.com
+          subject: "Database Backup Failed"
+    retry_count: 2
+    retry_delay: 120
+
+  - name: api-health-check
+    description: Monitor external API availability
+    schedule: "*/5 * * * *"
+    http:
+      url: https://api.example.com/health
+      method: GET
+      timeout: 15
+    notifications:
+      on_failure:
+        - type: webhook
+          url: https://hooks.example.com/alerts
+      on_success:
+        - type: slack
+          webhook_url: https://hooks.slack.com/services/T00/B00/example
+
+  - name: nightly-report
+    description: Generate and send nightly report
+    schedule: "0 6 * * 1-5"
+    command: "/usr/local/bin/generate-report --output /tmp/reports/daily.pdf"
+    enabled: true
+    notifications:
+      on_failure:
+        - type: email
+          to: team@example.com
+          subject: "Nightly Report Failed"
+        - type: slack
+          webhook_url: https://hooks.slack.com/services/T00/B00/example
+    metadata:
+      team: "infrastructure"
+      priority: "high"
+
+  - name: cache-warm
+    description: Warm up application cache
+    schedule: "*/30 * * * *"
+    http:
+      url: https://app.example.com/api/cache/warm
+      method: POST
+      headers:
+        Authorization: "Bearer YOUR_API_TOKEN_HERE"
+      body:
+        regions:
+          - us-east
+          - eu-west
+      timeout: 60
+    retry_count: 1
+    retry_delay: 10
