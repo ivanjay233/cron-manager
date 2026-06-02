@@ -12,7 +12,8 @@ from typing import Any, Dict
 import pytest
 import yaml
 
-from cron_manager.core import CronManager, JobExecutionResult
+from cron_manager.core import CronManager
+from cron_manager.models import JobExecutionResult
 from cron_manager.job import Job
 from cron_manager.executor import JobExecutor
 from cron_manager.notifier import Notifier

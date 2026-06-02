@@ -12,6 +12,7 @@ import yaml
 
 from cron_manager.job import Job
 from cron_manager.executor import JobExecutor
+from cron_manager.models import JobExecutionResult
 from cron_manager.notifier import Notifier
 from cron_manager.persistence import PersistenceManager
 
@@ -230,23 +231,3 @@ class CronManager:
             if job.name == name:
                 return job
         return None
-
-
-class JobExecutionResult:
-    """Result of a single job execution."""
-
-    def __init__(
-        self,
-        job_name: str,
-        success: bool,
-        error: Optional[str] = None,
-        exit_code: Optional[int] = None,
-        output: Optional[str] = None,
-        duration_ms: Optional[float] = None,
-    ) -> None:
-        self.job_name = job_name
-        self.success = success
-        self.error = error
-        self.exit_code = exit_code
-        self.output = output
-        self.duration_ms = duration_ms

@@ -8,8 +8,8 @@ from typing import Any, Dict, List, Optional
 
 import requests
 
-from cron_manager.core import JobExecutionResult
 from cron_manager.job import Job
+from cron_manager.models import JobExecutionResult
 
 logger = logging.getLogger(__name__)
 
